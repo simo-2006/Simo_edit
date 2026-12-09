@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="SIMO EDIT - محرر الفيديو والصوت">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<title>SIMO EDIT</title>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">SE</span><div><h1>SIMO <b>EDIT</b></h1><small>CREATIVE STUDIO</small></div></div>
+  <button id="langBtn" class="ghost">Français</button>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow" data-ar="استوديو المونتاج ديالك" data-fr="Votre studio de montage">استوديو المونتاج ديالك</p>
+    <h2 data-ar="صايب فيديوهاتك بطريقتك" data-fr="Créez vos vidéos à votre façon">صايب فيديوهاتك بطريقتك</h2>
+    <p class="muted" data-ar="مونتاج بسيط، كتابة فوق الفيديو، وتحكم فالصوت." data-fr="Montage simple, texte sur vidéo et réglage audio.">مونتاج بسيط، كتابة فوق الفيديو، وتحكم فالصوت.</p>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h3 data-ar="1. اختار الفيديو" data-fr="1. Choisir une vidéo">1. اختار الفيديو</h3><span class="tag">MP4 / WebM</span></div>
+    <label class="upload" for="videoFile"><span class="plus">＋</span><b data-ar="اضغط لاختيار فيديو من هاتفك" data-fr="Choisir une vidéo du téléphone">اضغط لاختيار فيديو من هاتفك</b><small data-ar="المعالجة كتكون داخل المتصفح" data-fr="Traitement dans le navigateur">المعالجة كتكون داخل المتصفح</small></label>
+    <input id="videoFile" type="file" accept="video/*" hidden>
+    <div class="preview-wrap">
+      <video id="preview" controls playsinline></video>
+      <div id="emptyPreview" class="empty">SIMO EDIT<br><small data-ar="معاينة الفيديو غادي تبان هنا" data-fr="L’aperçu apparaîtra ici">معاينة الفيديو غادي تبان هنا</small></div>
+      <canvas id="renderCanvas"></canvas>
+    </div>
+    <div class="file-info" id="fileInfo">مازال ما اخترتي حتى فيديو</div>
+  </section>
+
+  <section class="panel">
+    <h3 data-ar="2. الكتابة فوق الفيديو" data-fr="2. Texte sur la vidéo">2. الكتابة فوق الفيديو</h3>
+    <label data-ar="النص" data-fr="Texte">النص</label>
+    <input id="overlayText" type="text" placeholder="كتب العنوان هنا..." maxlength="100">
+    <div class="two">
+      <div><label data-ar="حجم الكتابة" data-fr="Taille du texte">حجم الكتابة</label><input id="fontSize" type="range" min="18" max="64" value="34"></div>
+      <div><label data-ar="مكان الكتابة" data-fr="Position du texte">مكان الكتابة</label><select id="textPosition"><option value="bottom">لتحت / Bas</option><option value="middle">فالوسط / Milieu</option><option value="top">لفوق / Haut</option></select></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3 data-ar="3. تحسين الصورة والصوت" data-fr="3. Image et audio">3. تحسين الصورة والصوت</h3>
+    <div class="control"><label data-ar="الإضاءة" data-fr="Luminosité">الإضاءة</label><input id="brightness" type="range" min="60" max="160" value="100"><output id="brightOut">100%</output></div>
+    <div class="control"><label data-ar="التباين" data-fr="Contraste">التباين</label><input id="contrast" type="range" min="60" max="160" value="100"><output id="contrastOut">100%</output></div>
+    <div class="control"><label data-ar="مستوى الصوت" data-fr="Volume">مستوى الصوت</label><input id="volume" type="range" min="0" max="200" value="100"><output id="volumeOut">100%</output></div>
+    <p class="hint" data-ar="ملاحظة: هاد النسخة كتقدم تعديلات أساسية. تنقية الضجيج بالذكاء الاصطناعي وتحويل 4K مازال ما مدمجينش." data-fr="Note : cette version propose des réglages de base. La réduction du bruit par IA et l’export 4K ne sont pas encore intégrés.">ملاحظة: هاد النسخة كتقدم تعديلات أساسية. تنقية الضجيج بالذكاء الاصطناعي وتحويل 4K مازال ما مدمجينش.</p>
+  </section>
+
+  <section class="panel">
+    <h3 data-ar="4. التصدير" data-fr="4. Exporter">4. التصدير</h3>
+    <button id="exportBtn" class="primary" disabled>⤓ <span data-ar="صدّر الفيديو" data-fr="Exporter la vidéo">صدّر الفيديو</span></button>
+    <p id="status" class="status" aria-live="polite">اختار فيديو باش تبدا.</p>
+    <a id="downloadLink" class="download" hidden download="simo-edit-video.webm">تحميل الفيديو المعدل</a>
+  </section>
+</main>
+<footer>SIMO EDIT <span>•</span> MADE WITH CARE</footer>
+<script src="app.js"></script>
+</body>
+</html>
